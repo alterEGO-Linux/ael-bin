@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
+
 # install.sh - AEL//bin installer.
+# -----------------------------------------------------------------------------
 # author      : Pascal Malouin (https://github.com/EGOUID0)
 # assisted by : ChatGPT (OpenAI)
 # project     : https://github.com/alterEGO-Linux/ael-bin
@@ -66,6 +68,7 @@ Components:
   --elevate         Install elevate
   --emojis          Install emojis
   --extractor       Install extractor
+  --geoip           Install geoip
   --network-switch  Install network-switch
   --pacman-reset    Install pacman-reset
   --ports           Install ports
@@ -254,6 +257,12 @@ install_extractor() {
     install_script "extractor"
 }
 
+install_geoip() {
+    printf '\nInstalling geoip...\n'
+
+    install_script "geoip"
+}
+
 install_network_switch() {
     printf '\nInstalling network-switch...\n'
 
@@ -352,6 +361,7 @@ install_all() {
     install_elevate
     install_emojis
     install_extractor
+    install_geoip
     install_network_switch
     install_pacman_reset
     install_ports
@@ -433,6 +443,10 @@ while [[ $# -gt 0 ]]; do
 
         --extractor)
             components+=(extractor)
+            ;;
+
+        --geoip)
+            components+=(geoip)
             ;;
 
         --network-switch)
@@ -591,6 +605,10 @@ for component in "${components[@]}"; do
             install_extractor
             ;;
 
+        geoip)
+            install_geoip
+            ;;
+
         network-switch)
             install_network_switch
             ;;
@@ -646,4 +664,4 @@ for component in "${components[@]}"; do
     esac
 done
 
-printf '\n%s\n' 'AEL//Bin installation completed.'
+printf '\n%s\n' 'AEL//bin installation completed.'

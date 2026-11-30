@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
+
+# -----------------------------------------------------------------------------
 # uninstall.sh - AEL//bin uninstaller.
+# -----------------------------------------------------------------------------
 # author     : Pascal Malouin (https://github.com/EGOUID0)
 # assited by : ChatGPT (OpenAI)
 # project    : https://github.com/alterEGO-Linux/ael-bin
@@ -11,7 +14,9 @@ bin_home="${AEL_BIN:-${HOME}/.local/bin}"
 
 dev_mode=false
 
-# |---( usage )---------------------------------------------------------------|
+# -----------------------------------------------------------------------------
+# ** usage **
+# -----------------------------------------------------------------------------
 
 usage() {
     cat <<EOF
@@ -34,6 +39,7 @@ Components:
   --elevate         Uninstall elevate
   --emojis          Uninstall emojis
   --extractor       Uninstall extractor
+  --geoip           Uninstall geoip
   --network-switch  Uninstall network-switch
   --pacman-reset    Uninstall pacman-reset
   --ports           Uninstall ports
@@ -67,7 +73,9 @@ EOF
 }
 
 
-# |---( Common uninstallation functions )-------------------------------------|
+# -----------------------------------------------------------------------------
+# ** Common uninstallation functions **
+# -----------------------------------------------------------------------------
 
 remove_script() {
     local name="$1"
@@ -117,7 +125,9 @@ remove_directory_if_empty() {
 }
 
 
-# |---( Component uninstallers )----------------------------------------------|
+# -----------------------------------------------------------------------------
+# ** Component uninstallers **
+# -----------------------------------------------------------------------------
 
 uninstall_arch_pkg() {
     printf '\nUninstalling arch-pkg...\n'
@@ -195,6 +205,12 @@ uninstall_extractor() {
     printf '\nUninstalling extractor...\n'
 
     remove_script "extractor"
+}
+
+uninstall_geoip() {
+    printf '\nUninstalling geoip...\n'
+
+    remove_script "geoip"
 }
 
 uninstall_network_switch() {
@@ -299,6 +315,7 @@ uninstall_all() {
     uninstall_elevate
     uninstall_emojis
     uninstall_extractor
+    uninstall_geoip
     uninstall_network_switch
     uninstall_pacman_reset
     uninstall_ports
@@ -315,7 +332,9 @@ uninstall_all() {
     uninstall_word_frequency
 }
 
-# |---( arguments )-----------------------------------------------------------|
+# -----------------------------------------------------------------------------
+# ** arguments **
+# -----------------------------------------------------------------------------
 
 if [[ $# -eq 0 ]]; then
     usage
@@ -380,6 +399,10 @@ while [[ $# -gt 0 ]]; do
 
         --extractor)
             components+=(extractor)
+            ;;
+
+        --geoip)
+            components+=(geoip)
             ;;
 
         --network-switch)
@@ -457,8 +480,9 @@ while [[ $# -gt 0 ]]; do
     shift
 done
 
-
-# |---( validation )----------------------------------------------------------|
+# -----------------------------------------------------------------------------
+# ** validation **
+# -----------------------------------------------------------------------------
 
 if [[ ${#components[@]} -eq 0 ]]; then
     printf 'Error: no component specified.\n\n' >&2
@@ -466,8 +490,9 @@ if [[ ${#components[@]} -eq 0 ]]; then
     exit 1
 fi
 
-
-# |---( uninstallation )------------------------------------------------------|
+# -----------------------------------------------------------------------------
+# ** uninstallation **
+# -----------------------------------------------------------------------------
 
 printf '%s\n' 'Uninstalling AEL//Bin...'
 
@@ -532,6 +557,10 @@ for component in "${components[@]}"; do
 
         extractor)
             uninstall_extractor
+            ;;
+
+        geoip)
+            uninstall_geoip
             ;;
 
         network-switch)
