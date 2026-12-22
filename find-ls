@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# -----------------------------------------------------------------------------
+# [find-ls] Simple find & list files.
+# -----------------------------------------------------------------------------
+# author      : Pascal Malouin (https://github.com/EGOUID0)
+# assisted by : ChatGPT (OpenAI)
+# created     : 2026-12-22
+# -----------------------------------------------------------------------------
+
+find-ls() {
+    local pattern="${1:?Usage: ff PATTERN [DIRECTORY]}"
+    local directory="${2:-/}"
+
+    sudo find "$directory" -iname "$pattern" \
+        -exec ls -lahd -- {} + 2>/dev/null
+}
+
+if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
+    find-ls "$@"
+fi

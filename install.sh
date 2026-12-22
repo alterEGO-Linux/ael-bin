@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-
-# install.sh - AEL//bin installer.
+# -----------------------------------------------------------------------------
+# [install.sh] AEL//bin installer.
 # -----------------------------------------------------------------------------
 # author      : Pascal Malouin (https://github.com/EGOUID0)
 # assisted by : ChatGPT (OpenAI)
@@ -68,6 +68,7 @@ Components:
   --elevate         Install elevate
   --emojis          Install emojis
   --extractor       Install extractor
+  --find-ls         Install find-ls
   --geoip           Install geoip
   --network-switch  Install network-switch
   --pacman-reset    Install pacman-reset
@@ -177,7 +178,9 @@ require_command() {
     fi
 }
 
-# |---( Component installers )------------------------------------------------|
+# -----------------------------------------------------------------------------
+# ** Component installers                                                    **
+# -----------------------------------------------------------------------------
 
 install_arch_pkg() {
     printf '\nInstalling arch-pkg...\n'
@@ -255,6 +258,12 @@ install_extractor() {
     printf '\nInstalling extractor...\n'
 
     install_script "extractor"
+}
+
+install_find_ls() {
+    printf '\nInstalling find-ls...\n'
+
+    install_script "find-ls"
 }
 
 install_geoip() {
@@ -361,6 +370,7 @@ install_all() {
     install_elevate
     install_emojis
     install_extractor
+    install_find_ls
     install_geoip
     install_network_switch
     install_pacman_reset
@@ -443,6 +453,10 @@ while [[ $# -gt 0 ]]; do
 
         --extractor)
             components+=(extractor)
+            ;;
+
+        --find-ls)
+            component+=(find-ls)
             ;;
 
         --geoip)
@@ -603,6 +617,10 @@ for component in "${components[@]}"; do
 
         extractor)
             install_extractor
+            ;;
+
+        find-ls)
+            install_find_ls
             ;;
 
         geoip)

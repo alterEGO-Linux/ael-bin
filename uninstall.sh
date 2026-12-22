@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-
 # -----------------------------------------------------------------------------
-# uninstall.sh - AEL//bin uninstaller.
+# [uninstall.sh] AEL//bin uninstaller.
 # -----------------------------------------------------------------------------
 # author     : Pascal Malouin (https://github.com/EGOUID0)
 # assited by : ChatGPT (OpenAI)
 # project    : https://github.com/alterEGO-Linux/ael-bin
 # created    : 2026-09-28
+# -----------------------------------------------------------------------------
 
 set -euo pipefail
 
@@ -15,7 +15,7 @@ bin_home="${AEL_BIN:-${HOME}/.local/bin}"
 dev_mode=false
 
 # -----------------------------------------------------------------------------
-# ** usage **
+# ** usage                                                                   **
 # -----------------------------------------------------------------------------
 
 usage() {
@@ -39,6 +39,7 @@ Components:
   --elevate         Uninstall elevate
   --emojis          Uninstall emojis
   --extractor       Uninstall extractor
+  --find-ls         Uninstall find-ls
   --geoip           Uninstall geoip
   --network-switch  Uninstall network-switch
   --pacman-reset    Uninstall pacman-reset
@@ -74,7 +75,7 @@ EOF
 
 
 # -----------------------------------------------------------------------------
-# ** Common uninstallation functions **
+# ** Common uninstallation functions                                         **
 # -----------------------------------------------------------------------------
 
 remove_script() {
@@ -126,7 +127,7 @@ remove_directory_if_empty() {
 
 
 # -----------------------------------------------------------------------------
-# ** Component uninstallers **
+# ** Component uninstallers                                                  **
 # -----------------------------------------------------------------------------
 
 uninstall_arch_pkg() {
@@ -205,6 +206,12 @@ uninstall_extractor() {
     printf '\nUninstalling extractor...\n'
 
     remove_script "extractor"
+}
+
+uninstall_find_ls() {
+    printf '\nUninstalling find-ls...\n'
+
+    remove_script "find-ls"
 }
 
 uninstall_geoip() {
@@ -315,6 +322,7 @@ uninstall_all() {
     uninstall_elevate
     uninstall_emojis
     uninstall_extractor
+    uninstall_find_ls
     uninstall_geoip
     uninstall_network_switch
     uninstall_pacman_reset
@@ -333,7 +341,7 @@ uninstall_all() {
 }
 
 # -----------------------------------------------------------------------------
-# ** arguments **
+# ** ARGUMENTS                                                               **
 # -----------------------------------------------------------------------------
 
 if [[ $# -eq 0 ]]; then
@@ -399,6 +407,10 @@ while [[ $# -gt 0 ]]; do
 
         --extractor)
             components+=(extractor)
+            ;;
+
+        --find-ls)
+            components+=(find-ls)
             ;;
 
         --geoip)
@@ -481,7 +493,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 # -----------------------------------------------------------------------------
-# ** validation **
+# ** VALIDATION                                                              **
 # -----------------------------------------------------------------------------
 
 if [[ ${#components[@]} -eq 0 ]]; then
@@ -491,7 +503,7 @@ if [[ ${#components[@]} -eq 0 ]]; then
 fi
 
 # -----------------------------------------------------------------------------
-# ** uninstallation **
+# ** UNINSTALLATION                                                          **
 # -----------------------------------------------------------------------------
 
 printf '%s\n' 'Uninstalling AEL//Bin...'
@@ -557,6 +569,10 @@ for component in "${components[@]}"; do
 
         extractor)
             uninstall_extractor
+            ;;
+
+        find-ls)
+            uninstall_find_ls
             ;;
 
         geoip)
